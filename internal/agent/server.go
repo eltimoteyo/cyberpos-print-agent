@@ -137,6 +137,7 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /config", s.handleConfigGet)
 	s.mux.HandleFunc("POST /print/test", s.handlePrintTest)
 	s.mux.HandleFunc("POST /print/ticket", s.handlePrintTicket)
+	s.mux.HandleFunc("POST /drawer/open", s.handleOpenDrawer)
 	s.mux.HandleFunc("GET /status", s.handleStatus)
 	s.mux.HandleFunc("GET /jobs/recent", s.handleJobsRecent)
 }

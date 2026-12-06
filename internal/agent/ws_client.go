@@ -290,6 +290,17 @@ func (c *WSClient) handleJob(raw json.RawMessage) {
 		go c.srv.RunTestJob(payload.JobID, printerName)
 		return
 
+	case "drawer":
+		// Abrir el cajón sin imprimir (venta sin ticket que se cobra en efectivo).
+		printerName := payload.PrinterName
+		if printerName == "" {
+			if pn, ok := payload.Payload["printer_name"].(string); ok {
+				printerName = pn
+			}
+		}
+		go c.srv.RunDrawerJob(payload.JobID, printerName)
+		return
+
 	case "ticket":
 		// handled below
 

@@ -197,7 +197,12 @@ func sendTicketPrint(printerName, title string, lines, footer []string, openDraw
 		return errors.New("printerName is required")
 	}
 
-	return dispatchRaw(printerName, buildTicketBytes(title, lines, footer, openDrawer, cutPaper, qr, logo, paperWidth, printableDots(printerName)))
+	return rawSender(printerName, buildTicketBytes(title, lines, footer, openDrawer, cutPaper, qr, logo, paperWidth, printableDots(printerName)))
+}
+
+// sendRawToPrinter entrega bytes ESC/POS tal cual (cola RAW de Windows o TCP).
+func sendRawToPrinter(printerName string, data []byte) error {
+	return dispatchRaw(printerName, data)
 }
 
 // printableDots pregunta al driver de Windows cuántos puntos imprime la

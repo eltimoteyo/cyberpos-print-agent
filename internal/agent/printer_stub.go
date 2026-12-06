@@ -23,3 +23,7 @@ func sendTestPrint(printerName string) error {
 func sendTicketPrint(printerName, title string, lines, footer []string, openDrawer, cutPaper bool, qr string, logo *TicketLogo, paperWidth string) error {
 	return errors.New("ticket print is currently supported only on Windows")
 }
+
+func sendRawToPrinter(printerName string, data []byte) error {
+	return errors.New("raw printing is currently supported only on Windows")
+}

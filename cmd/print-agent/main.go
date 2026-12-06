@@ -147,7 +147,10 @@ func buildServerConfig() agent.ServerConfig {
 //
 //   - escpos_qr: DIBUJA el QR del comprobante (GS ( k).
 //   - escpos_logo: DIBUJA el logo del negocio en la cabecera (GS v 0).
-const defaultCapabilities = "escpos,escpos_qr,escpos_logo"
+//   - escpos_drawer: abre el cajón SIN imprimir (trabajo "drawer" y
+//     POST /drawer/open). A un agente anterior no se le pide: imprimiría o
+//     rechazaría la orden.
+const defaultCapabilities = "escpos,escpos_qr,escpos_logo,escpos_drawer"
 
 func buildWSClientConfig() agent.WSClientConfig {
 	return agent.WSClientConfig{
